@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="송재용 포트폴리오: AUTOSAR 설계 도구 엔지니어, 7년차. 검증, 검색, 원격 개발, 릴리즈, 문서 자동화.">
+<meta name="color-scheme" content="light dark">
+<title>송재용 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{
+  --bg:#ffffff;--ink:#0b0b10;--sub:#454b52;--line:#d9dfdb;--card:#ffffff;
+  --mist:#eafaf2;--green:#00a862;--on-green:#0b0b10;--link:#006b40;--node:#ffffff;--node-line:#8a948e;
+  --head:"Space Grotesk","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --text:"Inter","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#07130d;--ink:#e7f2eb;--sub:#a8b8ae;--line:#1f3a2c;--card:#0b1b13;
+    --mist:#0e2419;--link:#4fe0a2;--node:#0b1b13;--node-line:#5d7568;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07130d;--ink:#e7f2eb;--sub:#a8b8ae;--line:#1f3a2c;--card:#0b1b13;
+  --mist:#0e2419;--link:#4fe0a2;--node:#0b1b13;--node-line:#5d7568;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ffffff;--ink:#0b0b10;--sub:#454b52;--line:#d9dfdb;--card:#ffffff;
+  --mist:#eafaf2;--link:#006b40;--node:#ffffff;--node-line:#8a948e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.7;overflow-wrap:break-word;word-break:keep-all}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:500;margin:0}
+h1{font-size:clamp(40px,7vw,52px);line-height:1.05}
+h2{font-size:clamp(32px,5vw,44px);line-height:1.05;margin-bottom:14px}
+h3{font-size:clamp(22px,3vw,27px);line-height:1.25}
+h4{font-size:18px;line-height:1.35;font-family:var(--text);font-weight:600}
+p{margin:0 0 12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.prose{max-width:42em}
+.sub{color:var(--sub)}
+.small{font-size:15px}
+section{padding:64px 0 24px}
+section+section{border-top:1px solid var(--line)}
+.lead{font-size:19px;color:var(--sub);max-width:40em}
+
+/* hero */
+.hero{padding:40px 0 28px;border:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero-grid>*{min-width:0}
+.name-en{font-family:var(--head);font-size:20px;color:var(--sub);margin-top:10px}
+.role{font-size:20px;font-weight:600;margin:22px 0 8px}
+.pos{font-size:18px;max-width:30em;color:var(--sub)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:500 16px var(--text);text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.hero-fig{margin:0}
+.hero-fig svg{display:block;width:100%;height:auto;max-height:62vh}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--sub);margin-top:10px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--node-line)}
+.sw.g{background:var(--green);border-color:var(--green)}
+
+/* svg classes */
+.n{fill:var(--node);stroke:var(--node-line);stroke-width:1.5}
+.n.mine{fill:var(--green);stroke:var(--green)}
+.n.soft{fill:var(--mist);stroke:var(--node-line)}
+.t{fill:var(--ink);font-family:var(--text);font-size:16px;font-weight:600}
+.ts{fill:var(--sub);font-family:var(--text);font-size:14px}
+.mine-t{fill:var(--on-green);font-family:var(--text);font-size:16px;font-weight:600}
+.mine-ts{fill:var(--on-green);font-family:var(--text);font-size:14px}
+.ar{stroke:var(--sub);stroke-width:2;fill:none}
+.arh{fill:var(--sub)}
+
+/* metrics band */
+.band{background:var(--green);color:var(--on-green);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+.metric{padding:26px 22px;border-left:1px solid rgba(11,11,16,.35);min-width:0}
+.metric:first-child{border-left:0;padding-left:0}
+.metric .num{font-family:var(--head);font-weight:500;font-size:clamp(30px,3.4vw,40px);line-height:1.05}
+.metric .lbl{font-weight:600;margin-top:8px;font-size:16px}
+.metric .ctx{font-size:14px;margin-top:4px}
+
+/* section nav */
+.scroll{border-bottom:1px solid var(--line)}
+.scroll ul{list-style:none;margin:0 auto;padding:6px 20px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.scroll a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:6px}
+.scroll a:hover{background:var(--mist)}
+
+/* cards & grids */
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card);page-break-inside:avoid;break-inside:avoid}
+.card.mist{background:var(--mist);border-color:transparent}
+.card h4{margin-bottom:8px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul.clean{margin:6px 0 12px;padding-left:20px}
+ul.clean li{margin:4px 0}
+.tag{display:inline-block;font-size:14px;font-weight:500;padding:1px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub);vertical-align:middle;white-space:nowrap}
+.tag.g{background:var(--mist);border-color:var(--green);color:var(--ink)}
+
+/* case */
+.case{margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:8px}
+.case-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline;margin-bottom:10px}
+.psr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.psr>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);break-inside:avoid;page-break-inside:avoid}
+.psr h4{font-size:16px;color:var(--sub);margin-bottom:6px}
+.psr .res{background:var(--mist);border-color:transparent}
+.big{font-family:var(--head);font-size:30px;line-height:1.1;display:block;margin:2px 0 6px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 16px;font-size:16px;margin:8px 0 0;max-width:52em}
+.meta dt{color:var(--sub);font-weight:600}
+.meta dd{margin:0}
+.retro{font-size:16px;color:var(--sub);border-top:1px dashed var(--line);margin-top:16px;padding-top:12px;max-width:52em}
+.fig{margin:20px 0 6px}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll svg{display:block;width:100%;min-width:620px;max-width:760px;height:auto}
+.fig figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--sub)}
+
+/* flow list */
+ol.steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:none}
+ol.steps li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--card);min-width:0}
+ol.steps li.mine{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:600}
+ol.steps li+li::before{content:"\2192";margin-right:8px;color:inherit;opacity:.6}
+
+/* timeline */
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 24px;break-inside:avoid;page-break-inside:avoid}
+.tl li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.tl li.dim::before{border-color:var(--node-line)}
+.tl .when{font-family:var(--head);font-size:16px;color:var(--sub)}
+.tl b{display:block;font-weight:600}
+
+/* placeholder */
+.todo-card{border:2px dashed var(--node-line);border-radius:12px;padding:22px;background:transparent}
+.todo-label{display:inline-block;font-weight:600;font-size:15px;padding:2px 10px;border-radius:6px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+
+.stack th{width:7.5em;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:14px}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-fig svg{max-height:none;max-width:460px;margin:0 auto}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(3){border-left:0;padding-left:0}
+  .metric:nth-child(n+3){border-top:1px solid rgba(11,11,16,.35)}
+  .psr{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .scroll ul{padding:6px 16px}
+  .hero{padding-top:28px}
+  .hero-fig svg{max-height:36vh}
+  body{font-size:16px}
+  section{padding:48px 0 16px}
+  .metrics{grid-template-columns:minmax(0,1fr)}
+  .metric{border-left:0;padding:18px 0}
+  .metric+.metric{border-top:1px solid rgba(11,11,16,.35)}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  .meta dt{margin-top:6px}
+  .lead{font-size:17px}
+}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--ink:#0b0b10;--sub:#3f454c;--line:#cfd6d2;--card:#fff;--mist:#eafaf2;--link:#0b0b10;--node:#fff;--node-line:#8a948e}
+  body{font-size:11pt;line-height:1.55;background:#fff}
+  .scroll,.actions button,.no-print{display:none!important}
+  .actions .btn.solid{background:none;color:#0b0b10;border:0;padding:0;min-height:0;font-weight:600}
+  .wrap{max-width:none;padding:0}
+  section{padding:18px 0 6px}
+  .hero{padding-top:0}
+  .hero-fig svg{max-height:95mm}
+  h2{font-size:22pt}
+  .card,.psr>div,.fig,.todo-card,table,.case-head{break-inside:avoid;page-break-inside:avoid}
+  .case{break-before:auto}
+  .figscroll{overflow:visible}
+  .figscroll svg{min-width:0}
+  .band,.n.mine,.mist,.psr .res,ol.steps li.mine{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{text-decoration:none;color:#0b0b10}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>송재용</h1>
+      <div class="name-en">JaeYong Song</div>
+      <p class="role">AUTOSAR 설계 도구 엔지니어 · 7년차 (2019.07~)</p>
+      <p class="pos">AUTOSAR 설계 IDE의 검증, 검색, 원격 개발, 릴리즈를 맡아 왔습니다. 결과는 측정값과 실데이터로 확인합니다.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:sjy8803@gmail.com">sjy8803@gmail.com</a>
+        <button class="btn" type="button" id="printBtn">PDF로 저장</button>
+        <button class="btn" type="button" id="themeBtn" aria-label="밝은 화면과 어두운 화면 전환">화면 테마</button>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <svg viewBox="0 0 360 432" role="img" aria-labelledby="heroT heroD">
+        <title id="heroT">PAIO 툴체인 흐름과 담당 영역</title>
+        <desc id="heroD">설계, 검증, 검색과 탐색, 원격 빌드와 실행, 릴리즈와 배포, 문서로 이어지는 흐름. 검증, 검색, 원격, 릴리즈, 문서 다섯 단계가 초록색으로 표시된 본인 담당 영역이고, 설계 단계는 팀 영역으로 ARXML 정합성 개선에 참여했습니다.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arh" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- row 1 -->
+        <rect class="n" x="4" y="6" width="158" height="116" rx="12"/>
+        <text class="t" x="18" y="38">설계</text>
+        <text class="ts" x="18" y="64">IO Model 에디터</text>
+        <text class="ts" x="18" y="86">팀 영역</text>
+        <text class="ts" x="18" y="108">ARXML 정합성 개선</text>
+        <rect class="n mine" x="198" y="6" width="158" height="116" rx="12"/>
+        <text class="mine-t" x="212" y="38">검증</text>
+        <text class="mine-ts" x="212" y="64">실시간 Validation</text>
+        <text class="mine-ts" x="212" y="86">규칙 엔진 설계</text>
+        <text class="mine-ts" x="212" y="108">참조 검사 오탐 0건</text>
+        <!-- row 2 -->
+        <rect class="n mine" x="198" y="158" width="158" height="116" rx="12"/>
+        <text class="mine-t" x="212" y="190">검색 · 탐색</text>
+        <text class="mine-ts" x="212" y="216">Search · Ctrl+T</text>
+        <text class="mine-ts" x="212" y="238">정확도 100%</text>
+        <text class="mine-ts" x="212" y="260">(198/198)</text>
+        <rect class="n mine" x="4" y="158" width="158" height="116" rx="12"/>
+        <text class="mine-t" x="18" y="190">원격 빌드·실행</text>
+        <text class="mine-ts" x="18" y="216">SSH · WSL</text>
+        <text class="mine-ts" x="18" y="238">Dev Container</text>
+        <text class="mine-ts" x="18" y="260">SFTP 44 → 3 ms</text>
+        <!-- row 3 -->
+        <rect class="n mine" x="4" y="310" width="158" height="116" rx="12"/>
+        <text class="mine-t" x="18" y="342">릴리즈 · 배포</text>
+        <text class="mine-ts" x="18" y="368">3-OS CI/CD · 서명</text>
+        <text class="mine-ts" x="18" y="390">Linux 크래시</text>
+        <text class="mine-ts" x="18" y="412">근본 원인 해결</text>
+        <rect class="n mine" x="198" y="310" width="158" height="116" rx="12"/>
+        <text class="mine-t" x="212" y="342">문서</text>
+        <text class="mine-ts" x="212" y="368">공식 매뉴얼 22장</text>
+        <text class="mine-ts" x="212" y="390">en · ko · ja</text>
+        <text class="mine-ts" x="212" y="412">PDF 약 570쪽</text>
+        <!-- arrows -->
+        <path class="ar" d="M164 64H194" marker-end="url(#ah)"/>
+        <path class="ar" d="M277 124V154" marker-end="url(#ah)"/>
+        <path class="ar" d="M196 216H166" marker-end="url(#ah)"/>
+        <path class="ar" d="M83 276V306" marker-end="url(#ah)"/>
+        <path class="ar" d="M164 368H194" marker-end="url(#ah)"/>
+      </svg>
+      <figcaption class="legend"><span><span class="sw g"></span>내가 맡은 영역</span><span><span class="sw"></span>팀 영역 (참여)</span><span>PAIO 툴체인, 일반화한 도식</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="band" role="region" aria-label="핵심 성과 지표">
+  <div class="wrap metrics">
+    <div class="metric"><div class="num">100%</div><div class="lbl">검색 결과 도착 정확도</div><div class="ctx">90.4%에서 개선, 198/198, 오착륙 0건</div></div>
+    <div class="metric"><div class="num">0건</div><div class="lbl">참조 무결성 검사 오탐</div><div class="ctx">실프로젝트 10개 사전 검증 기준</div></div>
+    <div class="metric"><div class="num">44 → 3 ms</div><div class="lbl">원격 SFTP 요청 지연</div><div class="ctx">SSH write coalescing, 약 15배</div></div>
+    <div class="metric"><div class="num">22장 × 3</div><div class="lbl">공식 매뉴얼 (en·ko·ja)</div><div class="ctx">언어별 PDF 약 570쪽</div></div>
+  </div>
+</div>
+
+<nav class="scroll" aria-label="섹션 바로가기">
+  <ul class="wrap">
+    <li><a href="#skills">핵심 역량</a></li>
+    <li><a href="#cases">대표 사례</a></li>
+    <li><a href="#more">기타 기여</a></li>
+    <li><a href="#docs">매뉴얼·Docs-as-Code</a></li>
+    <li><a href="#paqua">신규 제품 제안</a></li>
+    <li><a href="#autosario">AutoSAR.io</a></li>
+    <li><a href="#aspice">ASPICE</a></li>
+    <li><a href="#ai">AI-native 개발</a></li>
+    <li><a href="#career">경력</a></li>
+    <li><a href="#stack">기술 스택</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>핵심 역량</h2>
+    <p class="lead">AUTOSAR 도메인 지식을 도구 코드로 옮기는 일을 7년째 하고 있습니다. Java(Eclipse RCP)와 TypeScript(Electron), 두 세대의 설계 도구를 개발했습니다.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><h4>AUTOSAR 도메인 도구화</h4><p>CP·AP 메타모델, ARXML, 제약 규범을 읽고 검증 규칙과 편집 기능으로 구현합니다. 규범 제약 2,249건을 전수 분류한 경험이 있습니다.</p></div>
+      <div class="card"><h4>데스크톱 IDE 엔지니어링</h4><p>Electron, Monaco + LSP, SSH·WSL·Dev Container 원격 개발, Eclipse RCP·GEF 그래픽 편집기를 개발했습니다.</p></div>
+      <div class="card"><h4>측정으로 확인하는 품질</h4><p>신뢰구간을 붙인 정확도 측정, 실데이터 오탐 검증, 규범 원문 대조 감사로 결과를 확인합니다. 품질관리 실무 2년이 바탕입니다.</p></div>
+      <div class="card"><h4>릴리즈·문서 자동화</h4><p>3-OS 빌드·서명·배포 파이프라인과 3개 언어 매뉴얼을 Docs-as-Code로 운영합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>대표 사례</h2>
+    <p class="lead">PAIO는 AutoSAR.io의 후속 제품으로, AUTOSAR R25-11 기반 Classic·Adaptive Platform을 데스크톱 앱 하나에서 설계하는 Electron 기반 IDE입니다(<a href="https://autosar.io/docs/">공개 문서</a>). 2026.02부터 개발팀원으로 참여해 약 430 commits를 작성하고 PR 100건 이상을 머지했습니다.</p>
+
+    <!-- case 1 -->
+    <article class="case" id="case-search">
+      <div class="case-head"><h3>Search · Ctrl+T: 검색 결과가 정확한 위치에 도착하게</h3><span class="tag g">주 작성자</span><span class="sub small">2026.10 ~ 2026.12</span></div>
+      <p class="prose">설계, 문서, 코드를 함께 찾는 workspace 검색과, AUTOSAR meta class를 어느 화면에서 만드는지 찾아 주는 Ctrl+T 검색을 개발했습니다.</p>
+      <div class="psr">
+        <div><h4>문제</h4><p>검색 결과를 눌렀을 때 값이 실제로 보이는 필드에 도착하는지 근거가 없었습니다. 사용자는 수백 개 meta class를 어디서 만드는지도 알기 어려웠습니다.</p></div>
+        <div><h4>접근</h4><ul class="clean"><li>에디터별 층화 표본 200값, 고정 seed, Wilson 95% 신뢰구간으로 정확도 측정 파이프라인 구축</li><li>미스를 원인별로 분류해 수정</li><li>선행 조건 경로(68개 클래스)를 따라 실제 add 버튼까지 안내</li><li>코드가 바뀌면 랜딩 규칙 drift를 감지하는 hook</li></ul></div>
+        <div class="res"><h4>결과</h4><span class="big">90.4% → 100%</span><p>Search 198/198 (95% CI 98.1–100). Ctrl+T 562 → 651/662, 오착륙 0건 유지. E2E 시나리오로 회귀 고정 후 머지.</p></div>
+      </div>
+      <figure class="fig">
+        <div class="figscroll">
+          <svg viewBox="0 0 640 210" role="img" aria-labelledby="sT sD">
+            <title id="sT">검색 정확도 측정 루프와 결과</title>
+            <desc id="sD">표본 추출, 자동 측정, 미스 원인 분류, 수정, 재측정으로 이어지는 루프. 1차 측정 90.4퍼센트, 수정 후 99.0퍼센트, 최종 100퍼센트. Ctrl+T 도착 562, 646, 651 of 662, 오착륙 0.</desc>
+            <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0 0L10 5L0 10z"/></marker></defs>
+            <rect class="n soft" x="2" y="8" width="112" height="50" rx="10"/><text class="t" x="16" y="39" style="font-size:15px">표본 추출</text>
+            <rect class="n soft" x="132" y="8" width="112" height="50" rx="10"/><text class="t" x="146" y="39" style="font-size:15px">자동 측정</text>
+            <rect class="n mine" x="262" y="8" width="112" height="50" rx="10"/><text class="mine-t" x="276" y="39" style="font-size:15px">원인 분류</text>
+            <rect class="n mine" x="392" y="8" width="112" height="50" rx="10"/><text class="mine-t" x="406" y="39" style="font-size:15px">수정</text>
+            <rect class="n soft" x="522" y="8" width="112" height="50" rx="10"/><text class="t" x="536" y="39" style="font-size:15px">재측정</text>
+            <path class="ar" d="M114 33H130" marker-end="url(#ah2)"/><path class="ar" d="M244 33H260" marker-end="url(#ah2)"/><path class="ar" d="M374 33H390" marker-end="url(#ah2)"/><path class="ar" d="M504 33H520" marker-end="url(#ah2)"/>
+            <path class="ar" d="M578 60V74H58V62" marker-end="url(#ah2)"/>
+            <text class="ts" x="2" y="112">1차 측정</text><text class="ts" x="222" y="112">원인별 수정 후</text><text class="ts" x="442" y="112">최종</text>
+            <text class="t" x="2" y="148" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:500">90.4%</text>
+            <text class="t" x="222" y="148" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:500">99.0%</text>
+            <text class="t" x="442" y="148" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:500">100%</text>
+            <text class="ts" x="2" y="176">Search 179/198</text><text class="ts" x="222" y="176">Search 196/198</text><text class="ts" x="442" y="176">Search 198/198</text>
+            <text class="ts" x="2" y="200">Ctrl+T 562/662 · 오착륙 0</text><text class="ts" x="222" y="200">Ctrl+T 646/662 · 오착륙 0</text><text class="ts" x="442" y="200">Ctrl+T 651/662 · 오착륙 0</text>
+          </svg>
+        </div>
+        <figcaption>측정을 반복할수록 남은 미스가 원인별로 좁혀졌습니다. 도착을 확신할 수 없는 위치는 일부러 랜딩 대상에서 뺐습니다.</figcaption>
+      </figure>
+      <dl class="meta">
+        <dt>내 역할</dt><dd>검색 기능 주 작성자. 측정 방법 설계, 미스 원인 분석과 수정, Ctrl+T 랜딩 구현. 에디터 화면 자체는 팀 공동 영역입니다.</dd>
+        <dt>성능</dt><dd>regex 검색을 worker로 분리하고 2초 중단 장치를 두었습니다. 원격 창 검색 성능은 사례 3에 정리했습니다.</dd>
+        <dt>기술</dt><dd>TypeScript, Electron, Web Worker, Vitest, Playwright E2E, Wilson score interval</dd>
+      </dl>
+      <p class="retro">회고: 정확도를 신뢰구간으로 말하기 시작하자 무엇부터 고칠지가 분명해졌습니다. 범위보다 정밀도를 택한다는 원칙을 규칙 문서로 남겼습니다.</p>
+    </article>
+
+    <!-- case 2 -->
+    <article class="case" id="case-validation">
+      <div class="case-head"><h3>Validation: 편집하는 순간 AUTOSAR 제약 위반을 알려 주는 규칙 엔진</h3><span class="tag g">설계 주도 · 구현 공동</span><span class="sub small">2026.06 ~ 2026.12</span></div>
+      <p class="prose">설계 오류가 export나 코드 생성 단계에서야 드러나던 문제를, 편집 중 실시간 검증으로 앞당겼습니다.</p>
+      <div class="psr">
+        <div><h4>문제</h4><p>AUTOSAR 제약은 수천 건인데, 무엇을 자동 검증할 수 있는지 기준이 없었습니다. 규칙이 규범과 조금만 달라도 오탐이 나고, 오탐은 도구 신뢰를 떨어뜨립니다.</p></div>
+        <div><h4>접근</h4><ul class="clean"><li>AP 제약 548건, CP 제약 1,701건을 전수 분류해 AP는 기계 검증 가능 98건, CP는 도구 관련 540건을 도출(로더 필요·교차 참조 필요·검증 불가로 세분)</li><li>규칙을 순수 함수로 선언하는 엔진, 편집 후 debounce 재검증, 위반 클릭 시 해당 필드로 이동</li><li>이미 인코딩한 규칙 178건을 규범 원문과 대조 감사</li><li>참조 무결성 검사를 데이터 선언 방식으로 바꾸고 실프로젝트로 사전 검증</li></ul></div>
+        <div class="res"><h4>결과</h4><span class="big">참조 오탐 0건</span><p>참조 무결성 검사, 실프로젝트 10개 사전 검증 기준. 참조 검증 범위 1 → 8 edge.</p><p>별도로 기존 규칙 178건 감사로 결함 16건 수정(오탐 6, 심각도 4, 규범 불일치 6). 실행마다 위반 수가 달라지던 race 제거.</p></div>
+      </div>
+      <figure class="fig">
+        <div class="figscroll">
+          <svg viewBox="0 0 640 150" role="img" aria-labelledby="vT vD">
+            <title id="vT">실시간 검증 파이프라인, 일반화</title>
+            <desc id="vD">편집 또는 임포트, 디바운스 재검증, 순수 함수 규칙 엔진, 결과 패널, 해당 필드로 이동과 강조. 규칙 엔진과 이동 단계가 본인 담당입니다.</desc>
+            <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0 0L10 5L0 10z"/></marker></defs>
+            <rect class="n" x="2" y="20" width="108" height="76" rx="10"/><text class="t" x="14" y="52" style="font-size:15px">편집·임포트</text><text class="ts" x="14" y="76">설계 모델</text>
+            <rect class="n" x="134" y="20" width="108" height="76" rx="10"/><text class="t" x="146" y="52" style="font-size:15px">재검증</text><text class="ts" x="146" y="76">debounce</text>
+            <rect class="n mine" x="266" y="20" width="108" height="76" rx="10"/><text class="mine-t" x="278" y="52" style="font-size:15px">규칙 엔진</text><text class="mine-ts" x="278" y="76">순수 함수 규칙</text>
+            <rect class="n" x="398" y="20" width="108" height="76" rx="10"/><text class="t" x="410" y="52" style="font-size:15px">결과 패널</text><text class="ts" x="410" y="76">error · warning</text>
+            <rect class="n mine" x="530" y="20" width="108" height="76" rx="10"/><text class="mine-t" x="542" y="52" style="font-size:15px">필드로 이동</text><text class="mine-ts" x="542" y="76">강조 표시</text>
+            <path class="ar" d="M110 58H130" marker-end="url(#ah3)"/><path class="ar" d="M242 58H262" marker-end="url(#ah3)"/><path class="ar" d="M374 58H394" marker-end="url(#ah3)"/><path class="ar" d="M506 58H526" marker-end="url(#ah3)"/>
+            <text class="ts" x="2" y="132">심각도 정책: 설계 시점 제약은 error, 생성 시점 제약은 warning</text>
+          </svg>
+        </div>
+        <figcaption>구조를 일반화해 다시 그린 도식입니다. 내부 모듈 이름과 데이터 형식은 생략했습니다.</figcaption>
+      </figure>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>규범</th><th>전체 제약</th><th>판정 결과</th></tr></thead>
+          <tbody>
+            <tr><td>AP Manifest</td><td>548</td><td>모델링 도메인 207, 그중 기계 검증 가능 98</td></tr>
+            <tr><td>CP TR Model Constraints</td><td>1,701</td><td>도구 관련 540 (로더 필요, 교차 참조 필요, 검증 불가로 세분)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="meta">
+        <dt>내 역할</dt><dd>설계 계획 작성, 규범 분석, 엔진 구조와 클릭 이동 UX 구현, 규칙 감사와 실데이터 검증 주도. 규칙 구현은 동료와 공동으로 했습니다.</dd>
+        <dt>기술</dt><dd>TypeScript, 선언형 rule registry, reference graph, Vitest, Playwright E2E</dd>
+      </dl>
+      <p class="retro">회고: 사용자 신뢰는 규칙 개수보다 오탐 관리에서 나온다고 봤습니다. 실데이터 검증에서 잘못된 참조 가정 2건을 출시 전에 버렸는데, 그중 하나는 그대로 적용했다면 오탐 116건을 낼 설계였습니다.</p>
+    </article>
+
+    <!-- case 3 -->
+    <article class="case" id="case-remote">
+      <div class="case-head"><h3>원격 개발 환경: SSH · WSL · Dev Container와 성능 개선</h3><span class="tag g">주요 기능 담당 · 팀 공동 모듈</span><span class="sub small">2026.04 ~ 2026.12</span></div>
+      <p class="prose">차량 SW 개발자가 원격 Linux, WSL, 컨테이너에서도 설치 없이 C/C++/Rust를 개발할 수 있게 했습니다.</p>
+      <div class="psr">
+        <div><h4>문제</h4><p>원격 환경에서 언어 서버와 툴체인을 사용자가 직접 설치해야 했습니다. 로컬 경로와 원격 경로가 한 창에 섞여 동작이 예측하기 어려웠고, 원격 검색은 느렸습니다.</p></div>
+        <div><h4>접근</h4><ul class="clean"><li>한 창은 정확히 하나의 실행 환경이라는 창 모드 모델로 재설계 (VS Code Remote-SSH와 같은 방식)</li><li>clangd·rust-analyzer를 SFTP로 자동 배포, 버전 비교로 중복 설치 방지</li><li>빌드 툴체인 번들, Dev Container 템플릿 3종과 자동 재연결</li><li>SSH socket write coalescing, 병렬 SFTP chunk read</li></ul></div>
+        <div class="res"><h4>결과</h4><span class="big">44 → 3 ms</span><p>원격 SFTP 요청 지연 약 15배 감소. Dev Container에서 Docker(컨테이너) 미응답 시 최악 대기 약 26초 → 약 9.5초. SSH, WSL, Dev Container에서 같은 사용 경험.</p></div>
+      </div>
+      <figure class="fig">
+        <div class="figscroll">
+          <svg viewBox="0 0 640 230" role="img" aria-labelledby="rT rD">
+            <title id="rT">원격 개발 구조, 일반화</title>
+            <desc id="rD">하나의 창이 하나의 실행 환경을 선택하고, 파일 입출력, 탐색기, 에디터, 언어 서버, 터미널, 검색이 같은 모드를 따릅니다. 대상은 Local, SSH, WSL, Dev Container입니다. SSH, WSL, Dev Container와 언어 서버 자동 배포가 본인 담당입니다.</desc>
+            <defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0 0L10 5L0 10z"/></marker></defs>
+            <rect class="n soft" x="2" y="6" width="636" height="48" rx="10"/>
+            <text class="t" x="18" y="36" style="font-size:15px">창 하나 = 실행 환경 하나 (local · remote · container 중 하나)</text>
+            <rect class="n" x="2" y="80" width="636" height="52" rx="10"/>
+            <text class="t" x="18" y="104" style="font-size:15px">공통 계층</text>
+            <text class="ts" x="18" y="124">파일 I/O · 탐색기 · 에디터 · 언어 서버 · 터미널 · 검색이 같은 모드를 따름</text>
+            <rect class="n" x="2" y="160" width="146" height="64" rx="10"/><text class="t" x="16" y="190" style="font-size:15px">Local</text><text class="ts" x="16" y="212">기본</text>
+            <rect class="n mine" x="164" y="160" width="146" height="64" rx="10"/><text class="mine-t" x="178" y="190" style="font-size:15px">SSH / SFTP</text><text class="mine-ts" x="178" y="212">write coalescing</text>
+            <rect class="n mine" x="328" y="160" width="146" height="64" rx="10"/><text class="mine-t" x="342" y="190" style="font-size:15px">WSL</text><text class="mine-ts" x="342" y="212">inotify 감시</text>
+            <rect class="n mine" x="492" y="160" width="146" height="64" rx="10"/><text class="mine-t" x="506" y="190" style="font-size:15px">Dev Container</text><text class="mine-ts" x="506" y="212">템플릿 · 재연결</text>
+            <path class="ar" d="M320 54V76" marker-end="url(#ah4)"/>
+            <path class="ar" d="M75 132V156" marker-end="url(#ah4)"/><path class="ar" d="M237 132V156" marker-end="url(#ah4)"/><path class="ar" d="M401 132V156" marker-end="url(#ah4)"/><path class="ar" d="M565 132V156" marker-end="url(#ah4)"/>
+          </svg>
+        </div>
+        <figcaption>원격 대상마다 언어 서버(clangd, rust-analyzer)를 자동 배포합니다. 내부 모듈 구조는 생략했습니다.</figcaption>
+      </figure>
+      <dl class="meta">
+        <dt>트러블슈팅</dt><dd><ul class="clean" style="margin-top:0"><li><b>localhost SSH가 엉뚱한 서버에 붙음.</b> Windows OpenSSH와 WSL2 sshd가 같은 22번 포트를 쓰고, IPv4와 IPv6가 서로 다른 서버로 가는 것을 확인했습니다. 접속 주소를 IPv6로 해석하게 해 해결했습니다.</li><li><b>WSL 파일 감시 폭주.</b> 9P 파일시스템에서 감시 오류가 쏟아져 탐색기가 멈췄습니다. 배포판 내부 inotify 기반 감시로 바꿨습니다.</li><li><b>WSL 편집 되돌림.</b> 파일 이벤트가 늦게 도착하면 자기 저장을 외부 변경으로 오인해 편집이 사라졌습니다. 자기 저장 판정을 시점 대신 내용(content hash) 기준으로 바꾸고 8개 에디터에 적용했습니다.</li></ul></dd>
+        <dt>내 역할</dt><dd>팀 공동 모듈에서 언어 서버 자동 배포, Dev Container, 툴체인 번들, WSL 감시, 원격 검색 성능, 호스트 관리(~/.ssh/config)를 맡았습니다.</dd>
+        <dt>기술</dt><dd>Electron, Node.js, ssh2/SFTP, @devcontainers/cli, Docker, WSL, LSP</dd>
+      </dl>
+      <p class="retro">회고: 새 UX를 발명하기보다 사용자가 이미 아는 IDE 동작을 기준으로 삼자 설계 판단이 빨라졌습니다. 경로 기반 라우팅을 버리고 창 모드 하나로 상태를 모은 것이 이후 버그 수정의 기준이 되었습니다.</p>
+    </article>
+
+    <!-- case 4 -->
+    <article class="case" id="case-release">
+      <div class="case-head"><h3>CI/CD · 릴리즈와 Linux 업데이트 크래시 근본 원인</h3><span class="tag g">주도</span><span class="sub small">2026.03 ~ 2026.12</span></div>
+      <p class="prose">Windows, macOS, Linux용 데스크톱 앱의 빌드, 서명, 배포를 자동화하고 릴리즈를 반복 운영했습니다.</p>
+      <div class="psr">
+        <div><h4>문제</h4><p>3-OS 빌드와 서명, 배포가 손에 의존했고, 중복 빌드와 동시 실행이 서명과 배포를 위협했습니다. Ubuntu 최신 버전에서는 앱 내 업데이트 후 앱이 다시 뜨지 않았습니다.</p></div>
+        <div><h4>접근</h4><ul class="clean"><li>릴리즈 브랜치 push 하나로 3-OS 패키징, 서명, Release, 릴리즈 노트 자동 생성</li><li>중복 빌드 제거, 툴체인 캐시, 실행 직렬화, 테스트 4 shard 병렬화</li><li>런타임에 쓰이지 않는 바이너리를 근거로 제외해 Windows 서명 대상 축소</li><li>크래시를 커널·sandbox 수준에서 실측 분석</li></ul></div>
+        <div class="res"><h4>결과</h4><span class="big">v0.5 → v1.2.1</span><p>반복 릴리즈를 운영했습니다. Windows 릴리즈당 서명 단위 12 → 5개. Linux 업데이트 크래시를 해소해 정식 릴리즈에 포함했습니다.</p></div>
+      </div>
+      <ol class="steps" aria-label="릴리즈 파이프라인">
+        <li>릴리즈 브랜치 push</li>
+        <li class="mine">3-OS 빌드</li>
+        <li class="mine">코드 서명</li>
+        <li class="mine">설치 파일 (NSIS · .deb)</li>
+        <li>Release + 릴리즈 노트</li>
+      </ol>
+      <div class="card mist" style="margin-top:12px">
+        <h4>Linux .deb 업데이트 후 앱이 뜨지 않던 문제</h4>
+        <ul class="clean">
+          <li><b>원인 (실측)</b>: 앱이 스스로 재시작할 때 새 프로세스가 NoNewPrivs 상태로 떴습니다. Ubuntu 23.10 이상은 user namespace를 제한하므로 setuid sandbox가 권한을 얻지 못했고, zygote가 종료되며 크래시가 났습니다.</li>
+          <li><b>수정</b>: 설치 스크립트가 AppArmor user namespace 프로필을 설치하게 하고, 재시작 방식을 바꾸고, 단위 테스트를 추가했습니다.</li>
+          <li><b>검증</b>: 리허설용 RC 릴리즈를 만들어 VM에서 이전 버전 → RC 앱 내 업데이트를 실제로 재현해 확인했습니다.</li>
+        </ul>
+      </div>
+      <dl class="meta">
+        <dt>내 역할</dt><dd>릴리즈 워크플로 주 작성자(워크플로 변경 최다 기여), 설치 파일, Linux 패키징, 크래시 분석과 수정.</dd>
+        <dt>기술</dt><dd>GitHub Actions, electron-builder, NSIS, Debian packaging, AppArmor, 코드 서명</dd>
+      </dl>
+      <p class="retro">회고: 재현이 어려운 업데이트 크래시는 실제 업데이트 경로를 VM에서 그대로 밟아 보는 리허설로만 닫을 수 있었습니다.</p>
+    </article>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <h2>기타 기여</h2>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>Code editor · LSP</h4><p>Monaco와 clangd·rust-analyzer LSP bridge로 C/C++/Rust 편집을 붙이고 진단을 Problems 패널로 연결했습니다. Windows, macOS, Linux, WSL 사이의 URI 차이를 정규화했습니다.</p></div>
+      <div class="card"><h4>Doc editor</h4><p>Markdown·Mermaid 에디터, 텍스트·이미지·HTML 뷰어를 만들었습니다. 명세와 acceptance 기준을 먼저 쓰고 구현했습니다.</p></div>
+      <div class="card"><h4>Explorer</h4><p>OS 파일 가져오기와 드롭, 휴지통 삭제, Undo/Redo, 드래그 이동을 구현했습니다. 로컬, SSH, 컨테이너 창을 E2E로 함께 검증합니다.</p></div>
+      <div class="card"><h4>ARXML</h4><p>ARXML import/export 정합성 개선 (round-trip 안정화, SOME/IP·DDS deployment 보존, AP SOME/IP E2E protection export)</p></div>
+      <div class="card"><h4>AI Assistant</h4><p>통합·버그 수정·릴리즈 참여</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>공식 매뉴얼 · Docs-as-Code</h2>
+    <div class="case-head"><span class="tag g">PAIO 문서 담당</span><span class="sub small">2026.08 ~ 2026.12 · 사이트 기반은 팀이 구축</span></div>
+    <div class="psr">
+      <div><h4>문제</h4><p>제품이 매달 바뀌는데 매뉴얼, 그림, 3개 언어 번역, PDF를 손으로 맞추면 금방 어긋납니다.</p></div>
+      <div><h4>접근</h4><ul class="clean"><li>제품 E2E 테스트(Playwright)를 재활용해 스크린샷을 1920×1080으로 재생성</li><li>장·절 번호와 교차 참조 약 1,400건을 검사하는 CI 단계 추가</li><li>언어 간 누락과 미번역을 찾는 검사기</li><li>표지, 쪽 번호, 북마크를 갖춘 언어별 PDF 생성기</li></ul></div>
+      <div class="res"><h4>결과</h4><span class="big">22장 × 3개 언어</span><p>en·ko·ja 매뉴얼과 언어별 PDF 약 570쪽. 제품 버전 1.0.0 → 1.2.0을 따라 동기화. 튜토리얼을 코드 생성까지 실제로 돌려 검증하며 제품 결함을 찾아 보고했습니다.</p></div>
+    </div>
+    <p class="small sub">공개 문서: <a href="https://autosar.io/docs/">autosar.io/docs</a> (회사 사이트, 문서 영역 기여). 작성·번역·리뷰는 AI 에이전트로 병렬화하고, 범위 결정과 기술 검증은 직접 했습니다.</p>
+  </div>
+</section>
+
+<section id="paqua">
+  <div class="wrap">
+    <h2>PAQUA: 신규 제품 아이디어 · 프로토타입 (개발 중)</h2>
+    <div class="case-head"><span class="tag g">본인 주도</span><span class="sub small">2026.12 ~ · 회사 신규 제품 아이디어 · 코드 비공개</span></div>
+    <p class="prose">차량 SW의 품질·시험 근거를 한곳에 모아 출하 판단과 시험 성적서까지 잇는 데스크톱 workbench를 회사 신규 제품 아이디어로 구상했습니다. HTML 목업을 실행 가능한 프로토타입으로 혼자 개발하고 있습니다.</p>
+    <div class="psr">
+      <div><h4>문제</h4><p>정적분석, coverage, 통합시험, CAN 응답시간, 변경점, 단계 게이트 근거가 도구와 문서마다 흩어져 있어 출하 판단과 성적서 작성이 수작업이었습니다.</p></div>
+      <div><h4>접근</h4><ul class="clean"><li>데이터, 계산, 화면을 분리하고 모든 판정을 하나의 계산 모듈에서 산출</li><li>근거가 없는 항목이 있으면 출하 승인을 막는 gate</li><li>사람의 결정(예외 승인, 결재)은 계산하지 않고 기록으로만 보관</li><li>Electron sandbox, IPC 쓰기 제한, CSP, 원자적 저장</li></ul></div>
+      <div class="res"><h4>결과</h4><span class="big">약 1.5일</span><p>화면 19개, 12단계 데모 시나리오, 단위 테스트 320개, 패키징된 실행 파일까지 검증하는 E2E. ISO/IEC 17025 · 29119-3 형식의 성적서 PDF 출력.</p></div>
+    </div>
+    <p class="small sub">spec → plan → TDD → verify 순서로 진행했고, 프로젝트 규칙과 반복 작업 skill을 먼저 정의해 AI 에이전트와 함께 개발했습니다.</p>
+  </div>
+</section>
+
+<section id="autosario">
+  <div class="wrap">
+    <h2>AutoSAR.io: Java · Eclipse RCP</h2>
+    <div class="case-head"><span class="sub small">2019.07 ~ 2026.01 · 제품 저장소 기여 1위 (merge 제외 약 400 commits)</span></div>
+    <p class="prose">입사 후 처음 맡은 AUTOSAR 설계 도구입니다. 유지보수부터 시작해 그래픽 편집기와 Adaptive Platform 검증까지 맡았습니다.</p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>GEF 그래픽 설계 편집기 (VFB · IVC) <span class="tag">3인 팀 총괄 · 공동 개발</span></h4><p>트리와 폼으로만 편집하던 도구에 그래픽 편집기를 들였습니다. 3인 팀을 총괄하며 전체 코드 구조를 설계했습니다. SWT 안에 JavaFX 캔버스를 넣는 구조를 잡고, VFB(Composition, SWC, Port)·IVC 편집 UI와 그 결과를 ARXML로 설계하는 코드를 개발했습니다. (2023.09~)</p></div>
+      <div class="card"><h4>R24-11 Adaptive Platform 검증 <span class="tag">저장소 기여 1위</span></h4><p>Validation 체계를 추가하고 SoftwareCluster, Executable, Machine, Process-to-Machine 매핑 등 AP 요소의 제약을 규칙으로 구현했습니다. DLT 설정, Port mapping 화면도 개발했습니다. (2025.05~2026.01)</p></div>
+      <div class="card"><h4>ARXML 통합 조회·편집</h4><p>Artop API로 프로젝트 안 여러 ARXML 파일에 흩어진 요소를 통합해 다루는 기능을 설계하고 개발했습니다. (2022)</p></div>
+      <div class="card"><h4>ECUC 레거시 리팩토링</h4><p>데이터와 로직이 한 클래스에 몰려 있던 ECU Configuration(ECUC) 코드 전체를 책임 단위로 나눠 다시 설계했습니다. (2020.12~2021.07)</p></div>
+    </div>
+    <p class="small sub" style="margin-top:12px">그 밖에 TimeSync 등 AUTOSAR 요소 편집 기능(JUnit 단위 테스트 포함), Description 편집 다이얼로그, 툴바, 테이블 정렬·순서 이동, AP 매핑 기능군(Diagnostic, Crypto, Signal-to-Port, ServiceInstance)을 구현했습니다.</p>
+  </div>
+</section>
+
+<section id="aspice">
+  <div class="wrap">
+    <h2>ASPICE</h2>
+    <div class="card">
+      <h4>SWE.2/3/4 CL2 평가 대응 참여</h4>
+      <p>SDD(소프트웨어 상세설계)를 작성하고, SDD에 따라 단위시험(UT)과 단위통합시험(UIT)을 수행했습니다. SAD(소프트웨어 아키텍처 설계) 작성도 보조했습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <h2>AI-native 개발 방식</h2>
+    <p class="lead">반복 작업은 AI 에이전트에 맡기고, 판단과 검증은 직접 합니다. 결과는 측정값으로 확인합니다.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><h4>spec → plan → TDD</h4><p>설계 명세와 계획 문서를 먼저 쓰고, 가치 있는 로직에 선택적으로 TDD를 적용합니다. 커밋과 푸시는 사람이 각각 승인합니다.</p></div>
+      <div class="card"><h4>교차 모델 리뷰</h4><p>한 모델로 구현하고 다른 모델로 리뷰한 뒤, 지적을 코드와 측정값에 비춰 판정합니다. 원격 검색 작업에서 지적 7건과 후속 2건을 모두 반영했습니다.</p></div>
+      <div class="card"><h4>워크트리 병렬 작업</h4><p>기능별 git worktree로 검색, 검증, 원격, CI/CD를 나눠 병렬로 진행하고, 공유 코드를 고치기 전에 영향 범위를 먼저 적습니다.</p></div>
+      <div class="card"><h4>측정으로 끝내기</h4><p>신뢰구간 정확도, 실프로젝트 오탐 검사, VM 리허설 릴리즈처럼 완료를 측정으로 판정합니다. 에이전트용 규칙, skill, drift hook을 저장소에서 함께 관리합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <h2>경력</h2>
+    <div class="grid g2">
+      <div>
+        <ul class="tl">
+          <li><span class="when">2026.12 ~</span><b>PAQUA 신규 제품 아이디어 · 프로토타입</b>개인 주도, 개발 중</li>
+          <li><span class="when">2026.08 ~</span><b>PAIO 공식 매뉴얼 담당</b>en·ko·ja, Docs-as-Code</li>
+          <li><span class="when">2026.02 ~</span><b>PAIO (Electron · TypeScript)</b>검증, 검색, 원격 개발, CI/CD</li>
+          <li><span class="when">2025.05 ~ 2026.01</span><b>AutoSAR.io R24-11 AP 검증</b></li>
+          <li><span class="when">2023.09 ~</span><b>GEF 그래픽 설계 편집기</b>VFB·IVC, 3인 팀 총괄</li>
+          <li><span class="when">2019.07</span><b>PopcornSAR ToolingTeam 입사</b>현 선임연구원, AutoSAR.io (Java · Eclipse RCP)</li>
+          <li class="dim"><span class="when">2018.05 ~ 2018.10</span><b>KIC캠퍼스 응용SW개발자 양성과정</b>Java, JavaScript, Python, HTML/CSS</li>
+          <li class="dim"><span class="when">2016.01 ~ 2018.02</span><b>품질관리 대리 (제조업, 2년 2개월)</b>시험분석, 품질인증 유지, 품질 개선 대책</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card mist">
+          <h4>품질관리에서 개발로</h4>
+          <p>산업경영공학을 전공하고 품질관리 실무를 2년 넘게 했습니다. 근거를 남기고 측정으로 판정하는 습관은 그때 몸에 익었고, 지금 도구의 정확도와 오탐을 숫자로 관리하는 방식으로 이어졌습니다.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h4>학력 · 교육</h4>
+          <ul class="clean">
+            <li>대진대학교 산업경영공학과 졸업</li>
+            <li>품질경영시스템(QMS)·환경경영시스템(EMS) 내부심사원, 식스시그마 GB 과정 수료</li>
+            <li>통계적 품질관리 실무 과정 수료</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>기술 스택</h2>
+    <div class="tbl">
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">언어·플랫폼</th><td>TypeScript, Node.js, Electron, Java, Eclipse RCP/OSGi</td></tr>
+          <tr><th scope="row">IDE 구성 요소</th><td>Monaco Editor, LSP (clangd, rust-analyzer), xterm, GEF/JavaFX, EMF/Artop</td></tr>
+          <tr><th scope="row">원격·인프라</th><td>ssh2/SFTP, WSL, Docker, Dev Containers</td></tr>
+          <tr><th scope="row">테스트·CI/CD</th><td>Vitest, Playwright, JUnit, Mockito, GitHub Actions, electron-builder, NSIS, Debian packaging</td></tr>
+          <tr><th scope="row">도메인</th><td>AUTOSAR CP/AP, ARXML, ECUC, SOME/IP, DDS, DLT</td></tr>
+          <tr><th scope="row">문서</th><td>Docusaurus (i18n), Markdown, Mermaid, PDF 자동 생성</td></tr>
+          <tr><th scope="row">AI 개발 도구</th><td>Claude Code, Codex (교차 리뷰), 저장소 규칙·skill·hook 운영</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>송재용 · <a href="mailto:sjy8803@gmail.com">sjy8803@gmail.com</a></p>
+    <p>도식은 원리를 설명하려고 새로 그렸습니다. 회사 소스 코드, 고객 데이터, 미공개 화면은 넣지 않았습니다. 최종 수정 2026-12-21.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  try{var saved=localStorage.getItem('theme');if(saved==='light'||saved==='dark'){root.setAttribute('data-theme',saved);}}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>
