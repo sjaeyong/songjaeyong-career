@@ -14,7 +14,7 @@ GitHub Pages로 배포하는 정적 페이지 한 장이며, 빌드 과정이 �
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 포트폴리오 본문 (HTML·CSS·도식 SVG 인라인, 외부 이미지 없음) |
-| `resume.pdf` | 이력서 PDF (공개용: 생년월일·전화번호 제외) |
+| `resume.pdf` | 이력서 PDF (공개용: 전화번호 제외) |
 | `.nojekyll` | GitHub Pages의 Jekyll 처리를 끄는 빈 파일 |
 
 - 웹 글꼴 외에 외부 의존성이 없습니다. 모든 경로는 상대 경로입니다.
