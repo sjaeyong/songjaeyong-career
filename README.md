@@ -5,7 +5,7 @@ GitHub Pages로 배포하는 정적 페이지 한 장이며, 빌드 과정이 �
 
 ## 보는 방법
 
-- **웹**: https://sjaeyong.github.io/Portfolio/
+- **웹**: https://sjaeyong.github.io/songjaeyong_career/
 - **로컬**: 이 저장소를 내려받아 `index.html`을 브라우저로 엽니다.
 - **PDF**: 페이지를 연 뒤 인쇄(Ctrl+P) → "PDF로 저장", 배경 그래픽 켜기. 인쇄 시 상단 메뉴는 자동으로 숨겨집니다.
 
