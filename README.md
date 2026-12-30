@@ -7,16 +7,17 @@ GitHub Pages로 배포하는 정적 페이지 한 장이며, 빌드 과정이 �
 
 - **웹**: https://sjaeyong.github.io/songjaeyong-career/
 - **Notion**: https://songjaeyong.notion.site/Portfolio-446eb7a2144880c18020cf19c96237b3
-- **로컬**: 이 저장소를 내려받아 `index.html`을 브라우저로 엽니다.
+- **로컬**: 이 저장소를 내려받아 `송재용_Portfolio.html`을 브라우저로 엽니다.
 - **PDF**: 페이지를 연 뒤 인쇄(Ctrl+P) → "PDF로 저장", 배경 그래픽 켜기. 인쇄 시 상단 메뉴는 자동으로 숨겨집니다.
 
 ## 구성
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 포트폴리오 본문 (HTML·CSS·도식 SVG 인라인, 외부 이미지 없음) |
-| `resume.pdf` | 이력서 PDF (공개용: 전화번호 제외) |
-| `career.pdf` | 경력기술서 PDF |
+| `송재용_Portfolio.html` | 포트폴리오 본문 (HTML·CSS·도식 SVG 인라인, 외부 이미지 없음) |
+| `index.html` | 사이트 첫 주소에서 `송재용_Portfolio.html`로 넘겨 주는 파일 |
+| `송재용_resume.pdf` | 이력서 PDF (공개용: 전화번호 제외) |
+| `송재용_career.pdf` | 경력기술서 PDF |
 | `.nojekyll` | GitHub Pages의 Jekyll 처리를 끄는 빈 파일 |
 
 - 웹 글꼴 외에 외부 의존성이 없습니다. 모든 경로는 상대 경로입니다.
