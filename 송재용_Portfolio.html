@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="송재용 포트폴리오: AUTOSAR 설계 도구 엔지니어, 7년차. 검증, 검색, 원격 개발, 릴리즈, 문서 자동화.">
+<meta name="description" content="송재용 포트폴리오: AUTOSAR 설계 도구 엔지니어, 7년차. 검증, 검색, Editor, 원격 개발, Installer · CI/CD 릴리즈, 문서 자동화.">
 <meta name="color-scheme" content="light dark">
 <title>송재용 포트폴리오</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -149,11 +149,6 @@ main>section.tier-start{padding-top:80px}
 .ci-no{font:600 12px/1.2 var(--mono);color:var(--muted)}
 .ci-title{font-size:15px;font-weight:600;line-height:1.5}
 .ci-result{font-size:13.5px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-ink);background:var(--accent-tint);padding:2px 10px;border-radius:999px}
-.hero-fig{margin:0 auto;max-width:340px;width:100%}
-.hero-fig svg{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;line-height:1.5;color:var(--sub);margin-top:10px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin-right:6px;border:0;background:var(--node-line)}
-.sw.g{background:var(--accent)}
 
 /* svg classes */
 .n{fill:var(--node);stroke:var(--node-line);stroke-width:1.5}
@@ -164,7 +159,6 @@ main>section.tier-start{padding-top:80px}
 .ts{fill:var(--sub);font-family:var(--sans);font-size:14px}
 .mine-t{fill:var(--accent-ink);font-family:var(--sans);font-size:16px;font-weight:600}
 .mine-ts{fill:var(--accent-ink);font-family:var(--sans);font-size:14px}
-.hero-fig .ts,.hero-fig .mine-ts{font-size:15px}
 .ar{stroke:var(--muted);stroke-width:2;fill:none}
 .arh{fill:var(--muted)}
 
@@ -293,8 +287,6 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
 
 /* ---------- breakpoints ---------- */
 @media (min-width:720px){
-  .overview{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
-  .hero-fig{max-width:320px}
   .entries.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -411,7 +403,6 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
   .case{margin-top:10mm;padding-top:6mm;border-top:.3mm solid #e4e4e7}
   .eyebrow,.case-eyebrow,h2,h3,h4,summary{break-after:avoid}
   .fig-metrics,.result,.story h4,.story p,.story li,.fig,.tbl tr,.entry,.tile,.rows>li,.metric,.case-index li,.callout,ol.steps,.deep-item,.retro{break-inside:avoid}
-  .overview{grid-template-columns:minmax(0,1fr) 62mm}
   .tldr{margin:3mm 0}
   .story>div{padding:3mm 0}
   .meta-top{padding:3mm 0}
@@ -435,7 +426,6 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
   details.deep>summary::after{display:none}
   .figscroll{overflow:visible;border:0;padding:0}
   .figscroll svg{min-width:0;max-width:100%}
-  .hero-fig svg{max-height:90mm}
   .tbl{overflow:visible}
   a{color:#18181b;text-decoration:none}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#52525b}
@@ -454,7 +444,7 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
     <h1>송재용</h1>
     <div class="name-en">Jaeyong Song</div>
     <p class="role">Researcher, Automotive Software · 7년차 (2019.07~)</p>
-    <p class="pos">팝콘사 Automotive Tooling 팀 선임연구원입니다. AUTOSAR 설계 도구(AutoSAR.io, PAIO)의 검증, 검색, 원격 개발, 릴리즈를 맡아 왔습니다. 결과는 측정값과 실데이터로 확인합니다.</p>
+    <p class="pos">팝콘사 Automotive Tooling 팀 선임연구원입니다. AUTOSAR 설계 도구(AutoSAR.io, PAIO)의 검증 · 검색, Code Editor · Markdown Editor, 원격 개발, 설치 파일(Installer)과 CI/CD 릴리즈를 맡아 왔습니다. 결과는 측정값과 실데이터로 확인합니다.</p>
     <div class="actions">
       <a class="btn solid" href="mailto:sjaeyong0321@gmail.com">sjaeyong0321@gmail.com</a>
       <a class="btn resume" href="https://sjaeyong.github.io/songjaeyong-career/송재용_resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
@@ -509,7 +499,7 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
 <section id="cases" class="tier-start">
   <span class="eyebrow" aria-hidden="true">01 Selected work</span>
   <h2>대표 사례</h2>
-  <p class="lead">PAIO는 AutoSAR.io의 후속 제품으로, AUTOSAR R25-11 기반 Classic·Adaptive Platform을 데스크톱 앱 하나에서 설계하는 Electron 기반 IDE입니다(<a href="https://autosar.io/docs/">공개 문서</a>). 2026.02부터 개발팀원으로 참여해 약 430 commits를 작성하고 PR 100건 이상을 머지했습니다.</p>
+  <p class="lead">PAIO는 AutoSAR.io의 후속 제품으로, AUTOSAR R25-11 기반 Classic·Adaptive Platform의 설계부터 검증, 코드 생성, 빌드, vECU 실행 테스트까지 앱 하나에서 이어서 하는 Electron 기반 AUTOSAR 통합 개발 환경(IDE)입니다(<a href="https://autosar.io/docs/">공개 문서</a>).</p>
 
   <div class="overview">
     <ol class="case-index">
@@ -518,55 +508,6 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
       <li><a href="#case-remote"><span class="ci-no">03</span><span class="ci-title">원격 개발 환경: SSH · WSL · Dev Container와 성능 개선</span><span class="ci-result">44 → 3 ms</span></a></li>
       <li><a href="#case-release"><span class="ci-no">04</span><span class="ci-title">CI/CD · 릴리즈와 Linux 업데이트 크래시 근본 원인</span><span class="ci-result">v0.5 → v1.2.1</span></a></li>
     </ol>
-    <figure class="hero-fig">
-      <svg viewBox="0 0 360 432" role="img" aria-labelledby="heroT heroD">
-        <title id="heroT">PAIO 툴체인 흐름과 담당 영역</title>
-        <desc id="heroD">설계, 검증, 검색과 탐색, 원격 빌드와 실행, 릴리즈와 배포, 문서로 이어지는 흐름. 검증, 검색, 원격, 릴리즈, 문서 다섯 단계가 초록색으로 표시된 본인 담당 영역이고, 설계 단계는 팀 영역으로 ARXML 정합성 개선에 참여했습니다.</desc>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arh" d="M0 0L10 5L0 10z"/></marker>
-        </defs>
-        <!-- row 1 -->
-        <rect class="n" x="4" y="6" width="158" height="116" rx="12"/>
-        <text class="t" x="18" y="38">설계</text>
-        <text class="ts" x="18" y="64">IO Model 에디터</text>
-        <text class="ts" x="18" y="86">팀 영역</text>
-        <text class="ts" x="18" y="108">ARXML 정합성 개선</text>
-        <rect class="n mine" x="198" y="6" width="158" height="116" rx="12"/>
-        <text class="mine-t" x="212" y="38">검증</text>
-        <text class="mine-ts" x="212" y="64">실시간 Validation</text>
-        <text class="mine-ts" x="212" y="86">규칙 엔진 설계</text>
-        <text class="mine-ts" x="212" y="108">참조 검사 오탐 0건</text>
-        <!-- row 2 -->
-        <rect class="n mine" x="198" y="158" width="158" height="116" rx="12"/>
-        <text class="mine-t" x="212" y="190">검색 · 탐색</text>
-        <text class="mine-ts" x="212" y="216">Search · Ctrl+T</text>
-        <text class="mine-ts" x="212" y="238">정확도 100%</text>
-        <text class="mine-ts" x="212" y="260">(198/198)</text>
-        <rect class="n mine" x="4" y="158" width="158" height="116" rx="12"/>
-        <text class="mine-t" x="18" y="190">원격 빌드·실행</text>
-        <text class="mine-ts" x="18" y="216">SSH · WSL</text>
-        <text class="mine-ts" x="18" y="238">Dev Container</text>
-        <text class="mine-ts" x="18" y="260">SFTP 44 → 3 ms</text>
-        <!-- row 3 -->
-        <rect class="n mine" x="4" y="310" width="158" height="116" rx="12"/>
-        <text class="mine-t" x="18" y="342">릴리즈 · 배포</text>
-        <text class="mine-ts" x="18" y="368">CI/CD · 서명 16 → 5</text>
-        <text class="mine-ts" x="18" y="390">Linux 크래시</text>
-        <text class="mine-ts" x="18" y="412">근본 원인 해결</text>
-        <rect class="n mine" x="198" y="310" width="158" height="116" rx="12"/>
-        <text class="mine-t" x="212" y="342">문서</text>
-        <text class="mine-ts" x="212" y="368">공식 매뉴얼 22장</text>
-        <text class="mine-ts" x="212" y="390">en · ko · ja</text>
-        <text class="mine-ts" x="212" y="412">PDF 약 570쪽</text>
-        <!-- arrows -->
-        <path class="ar" d="M164 64H194" marker-end="url(#ah)"/>
-        <path class="ar" d="M277 124V154" marker-end="url(#ah)"/>
-        <path class="ar" d="M196 216H166" marker-end="url(#ah)"/>
-        <path class="ar" d="M83 276V306" marker-end="url(#ah)"/>
-        <path class="ar" d="M164 368H194" marker-end="url(#ah)"/>
-      </svg>
-      <figcaption class="legend"><span><span class="sw g"></span>내가 맡은 영역</span><span><span class="sw"></span>팀 영역 (참여)</span><span>PAIO 툴체인, 일반화한 도식</span></figcaption>
-    </figure>
   </div>
 
   <!-- case 1 -->
@@ -778,7 +719,7 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
   <ol class="rows">
     <li><span class="when">2026.10</span><div class="what"><b>AI FESTA 2026 제품 시연·설명</b>서울 코엑스</div></li>
     <li><span class="when">2026.03, 2026.08 ~</span><div class="what"><b>PAIO 공식 매뉴얼 담당</b>en·ko·ja, Docs-as-Code</div></li>
-    <li><span class="when">2026.02 ~</span><div class="what"><b>PAIO (Electron · TypeScript)</b>검증, 검색, 원격 개발, CI/CD</div></li>
+    <li><span class="when">2026.02 ~</span><div class="what"><b>PAIO (Electron · TypeScript)</b>검증, 검색, Editor, 원격 개발, Installer · CI/CD</div></li>
     <li><span class="when">2025.05 ~ 2026.01</span><div class="what"><b>AutoSAR.io Validation</b>R24-11 Adaptive Platform</div></li>
     <li><span class="when">2024</span><div class="what"><b>AUTOSAR Open Conference 제품 시연·설명</b>일본 도쿄</div></li>
     <li><span class="when">2023.09 ~ 2025.03</span><div class="what"><b>VFB Architecture 편집기</b>Eclipse GEF · JavaFX, 3인 팀 총괄</div></li>
