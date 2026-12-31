@@ -817,13 +817,15 @@ main>section:not(.tier-start)>h2{font-size:22px;margin-top:0}
   <span class="eyebrow" aria-hidden="true">03 More work</span>
   <h2>기타 기여</h2>
   <div class="entries two">
+    <div class="entry"><h4>ECU Configurator 편집기</h4><p>PAIO의 ECU Configurator 편집기를 개발했습니다.</p></div>
     <div class="entry"><h4>C/C++/Rust Code Editor · LSP</h4><p>Monaco와 clangd·rust-analyzer LSP bridge로 C/C++/Rust 편집을 붙이고 진단을 Problems 패널(파일별 트리, 프로젝트 범위)로 연결했습니다. Windows, macOS, Linux, WSL 사이의 URI 차이를 정규화했습니다. 언어 서버가 막 뜰 때 진단이 사라지던 문제는 선구독, 버퍼, 15초 재동기화로 해결했습니다.</p></div>
     <div class="entry"><h4>Markdown Editor · 뷰어</h4><p>실시간 미리보기와 서식 툴바를 갖춘 Markdown 에디터, 다이어그램 4종(Mermaid, PlantUML, Draw.io, ZenUML), 텍스트·HTML 뷰어를 만들고 이미지 뷰어를 확장했습니다. 요구사항 55개와 인수 조건 30개를 먼저 쓰고 구현했습니다. Ctrl+S가 에디터에 먹히던 문제(이벤트 capture 단계 처리), 다른 기능이 공유 라이브러리 전역 설정을 바꿔 다이어그램이 안 그려지던 문제(전용 인스턴스 분리)를 해결했습니다.</p></div>
     <div class="entry"><h4>Explorer</h4><p>OS 파일 가져오기와 드롭, 휴지통 삭제, Undo/Redo, 드래그 이동을 구현했습니다. 로컬, SSH, 컨테이너 창을 E2E로 함께 검증합니다.</p></div>
     <div class="entry"><h4>ARXML</h4><p>ARXML import/export 정합성 개선 (round-trip 안정화, SOME/IP·DDS deployment 보존, AP SOME/IP E2E protection export)</p></div>
     <div class="entry"><h4>AI Assistant</h4><p>통합·버그 수정·릴리즈 참여</p></div>
+    <div class="entry"><h4>E2E 테스트</h4><p>Playwright 기반 E2E 테스트 작성(Research, Meta Class 검색, Validation, Code Editor, VFB 각종 다른 편집기 등)</p></div>
     <div class="entry"><h4>편집기 결함 수정</h4><p>VFB 편집기에서 journal과 레이아웃 캐시가 경합해 undo가 손상되던 결함을 고쳤습니다. 프로젝트 생성·삭제 흐름을 견고하게 다듬고, 약관 동의 게이트를 넣었습니다.</p></div>
-    <div class="entry"><h4>릴리즈 패키징 · 유지보수</h4><p>AutoSAR.io와 PAIO 제품 릴리즈 패키징을 맡았습니다. PAIO 이슈 유지보수, 회사 홈페이지 수정, 제품 Docs(Manual · Tutorial) 작성도 했습니다.</p></div>
+    <div class="entry"><h4>릴리즈 패키징 · 유지보수</h4><p>AutoSAR.io와 PAIO 제품 릴리즈 패키징을 맡았습니다. PAIO GitHub issue 유지보수, 회사 홈페이지 수정, 제품 Docs(Manual · Tutorial) 작성도 했습니다.</p></div>
     <div class="entry"><h4>제품 시연 · 설명</h4><ul class="clean"><li>국외: AUTOSAR Open Conference (일본 도쿄, 2024)</li><li>국내: AI FESTA 2026 (서울 코엑스, 2026.10)</li></ul></div>
   </div>
 </section>
